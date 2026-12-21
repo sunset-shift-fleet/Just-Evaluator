@@ -1,17 +1,18 @@
 package com.lfkdsk.justel.utils;
 
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Created by liufengkai on 16/4/16.
  */
 public class RandomUtils {
     public static int RandomInt(int min, int max) {
-        return (int) (min + Math.random() * (max - min));
+        return (int) (min + ThreadLocalRandom.current().nextDouble() * (max - min));
     }
 
     public static float RandomFloat(double min, double max) {
-        return (float) (min + Math.random() * (max - min));
+        return (float) (min + ThreadLocalRandom.current().nextDouble() * (max - min));
     }
 
     public static String RandomString(int length) {

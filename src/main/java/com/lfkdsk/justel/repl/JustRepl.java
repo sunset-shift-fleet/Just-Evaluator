@@ -44,23 +44,27 @@ import static org.fusesource.jansi.Ansi.ansi;
  */
 public class JustRepl {
     static String logoStr =
-            "\n" +
-                    "     ██╗██╗   ██╗███████╗████████╗   ███████╗██╗     \n" +
-                    "     ██║██║   ██║██╔════╝╚══██╔══╝   ██╔════╝██║     \n" +
-                    "     ██║██║   ██║███████╗   ██║█████╗█████╗  ██║     \n" +
-                    "██   ██║██║   ██║╚════██║   ██║╚════╝██╔══╝  ██║     \n" +
-                    "╚█████╔╝╚██████╔╝███████║   ██║      ███████╗███████╗\n" +
-                    " ╚════╝  ╚═════╝ ╚══════╝   ╚═╝      ╚══════╝╚══════╝\n" +
-                    "                                                     \n";
+            """
+            
+                 ██╗██╗   ██╗███████╗████████╗   ███████╗██╗    \s
+                 ██║██║   ██║██╔════╝╚══██╔══╝   ██╔════╝██║    \s
+                 ██║██║   ██║███████╗   ██║█████╗█████╗  ██║    \s
+            ██   ██║██║   ██║╚════██║   ██║╚════╝██╔══╝  ██║    \s
+            ╚█████╔╝╚██████╔╝███████║   ██║      ███████╗███████╗
+             ╚════╝  ╚═════╝ ╚══════╝   ╚═╝      ╚══════╝╚══════╝
+                                                                \s
+            """;
 
     private static final String help =
-            " -a show ast structure of this expr \n" +
-                    " -e eval this expr \n" +
-                    " -g generate java source code \n" +
-                    " -c compile java source code [need -g] \n" +
-                    " -flush clear all environment var \n" +
-                    " Just-REPL support assign(=) operator to set id-token's value, this grammar \n " +
-                    "won't support in JustEL";
+            """
+             -a show ast structure of this expr\s
+             -e eval this expr\s
+             -g generate java source code\s
+             -c compile java source code [need -g]\s
+             -flush clear all environment var\s
+             Just-REPL support assign(=) operator to set id-token's value, this grammar\s
+             \
+            won't support in JustEL""";
 
     static Lexer lexer = new MockLexer(new BufferedReader(new InputStreamReader(System.in)));
 

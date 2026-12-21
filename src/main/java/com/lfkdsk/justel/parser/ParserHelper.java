@@ -52,14 +52,14 @@ final class ParserHelper {
             AstNode child = parent.child(i);
 
             // fix binary => special expr
-            if (child instanceof AstBinaryExpr) {
-                child = resetAstExpr((AstBinaryExpr) child, operators);
+            if (child instanceof AstBinaryExpr expr1) {
+                child = resetAstExpr(expr1, operators);
                 parent.resetChild(i, child);
 
-            } else if (child instanceof AstPrimaryExpr) {
+            } else if (child instanceof AstPrimaryExpr expr) {
                 // fix primary(func) => function expr
                 if (isAstFuncExpr(child)) {
-                    child = new AstFuncExpr(((AstPrimaryExpr) child).getChildren());
+                    child = new AstFuncExpr(expr.getChildren());
                     parent.resetChild(i, child);
                 }
             } else if (isAstCondExpr(child)) {

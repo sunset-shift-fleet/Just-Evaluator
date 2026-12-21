@@ -495,8 +495,7 @@ abstract class MapCollections<K, V> {
         if (set == object) {
             return true;
         }
-        if (object instanceof Set) {
-            Set<?> s = (Set<?>) object;
+        if (object instanceof Set<?> s) {
 
             try {
                 return set.size() == s.size() && set.containsAll(s);

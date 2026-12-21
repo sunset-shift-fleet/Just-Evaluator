@@ -28,10 +28,9 @@ class JSON {
     }
 
     static Boolean toBoolean(Object value) {
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        } else if (value instanceof String) {
-            String stringValue = (String) value;
+        if (value instanceof Boolean boolean1) {
+            return boolean1;
+        } else if (value instanceof String stringValue) {
             if ("true".equalsIgnoreCase(stringValue)) {
                 return true;
             } else if ("false".equalsIgnoreCase(stringValue)) {
@@ -42,13 +41,13 @@ class JSON {
     }
 
     static Double toDouble(Object value) {
-        if (value instanceof Double) {
-            return (Double) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).doubleValue();
-        } else if (value instanceof String) {
+        if (value instanceof Double double1) {
+            return double1;
+        } else if (value instanceof Number number) {
+            return number.doubleValue();
+        } else if (value instanceof String string) {
             try {
-                return Double.valueOf((String) value);
+                return Double.valueOf(string);
             } catch (NumberFormatException ignored) {
             }
         }
@@ -56,13 +55,13 @@ class JSON {
     }
 
     static Integer toInteger(Object value) {
-        if (value instanceof Integer) {
-            return (Integer) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).intValue();
-        } else if (value instanceof String) {
+        if (value instanceof Integer integer) {
+            return integer;
+        } else if (value instanceof Number number) {
+            return number.intValue();
+        } else if (value instanceof String string) {
             try {
-                return (int) Double.parseDouble((String) value);
+                return (int) Double.parseDouble(string);
             } catch (NumberFormatException ignored) {
             }
         }
@@ -70,13 +69,13 @@ class JSON {
     }
 
     static Long toLong(Object value) {
-        if (value instanceof Long) {
-            return (Long) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).longValue();
-        } else if (value instanceof String) {
+        if (value instanceof Long long1) {
+            return long1;
+        } else if (value instanceof Number number) {
+            return number.longValue();
+        } else if (value instanceof String string) {
             try {
-                return (long) Double.parseDouble((String) value);
+                return (long) Double.parseDouble(string);
             } catch (NumberFormatException ignored) {
             }
         }
@@ -84,8 +83,8 @@ class JSON {
     }
 
     static String toString(Object value) {
-        if (value instanceof String) {
-            return (String) value;
+        if (value instanceof String string) {
+            return string;
         } else if (value != null) {
             return String.valueOf(value);
         }
