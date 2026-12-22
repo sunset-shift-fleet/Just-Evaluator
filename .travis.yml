@@ -2,7 +2,7 @@ language: java
 notifications:
   email: true
 jdk:
-- oraclejdk8
+- openjdk17
 install:
 - mvn install -DskipTests -Dmaven.javadoc.skip=true
 script:
