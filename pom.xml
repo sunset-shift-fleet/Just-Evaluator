@@ -20,7 +20,6 @@
     <junit.vintage.version>${junit.version}.1</junit.vintage.version>  
     <junit.platform.version>1.0.1</junit.platform.version>  
     <skipTests>false</skipTests> 
-    <lombok.version>1.18.48</lombok.version>
   </properties>  
   <build> 
     <plugins> 
@@ -35,7 +34,7 @@
             <path>
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
-              <version>${lombok.version}</version>
+              <version>1.18.40</version>
             </path>
           </annotationProcessorPaths> 
         </configuration> 
@@ -149,8 +148,17 @@
     <dependency> 
       <groupId>org.projectlombok</groupId>  
       <artifactId>lombok</artifactId>  
-      <version>${lombok.version}</version> 
+      <version>1.18.48</version> 
     </dependency> 
   </dependencies>  
-  <contributors><contributor><properties><provider>lfk_dsk@hotmail.com</provider><codeName>null</codeName><codeUrl>git@github.com:lfkdsk/Just-EL.git commit:9afb321</codeUrl><description>contributors added by SCM Plugin, please don't modify it!</description></properties></contributor></contributors>
+  <contributors>
+    <contributor>
+      <properties>
+        <provider>lfk_dsk@hotmail.com</provider>
+        <codeName>null</codeName>
+        <codeUrl>git@github.com:lfkdsk/Just-EL.git commit:9afb321</codeUrl>
+        <description>contributors added by SCM Plugin, please don't modify it!</description>
+      </properties>
+    </contributor>
+  </contributors>
 </project>
