@@ -41,19 +41,19 @@ public final class NumberUtils {
     }
 
     private static int computeIntValue(Object v) {
-        return v instanceof Integer i ? i : 0;
+        return v instanceof Integer ? (Integer) v : 0;
     }
 
     private static long computeLongValue(Object v) {
-        return v instanceof Long l ? l : 0;
+        return v instanceof Long ? (long) v : 0;
     }
 
     private static float computeFloatValue(Object v) {
-        return v instanceof Float f ? f : (int) 0;
+        return v instanceof Float ? (Float) v : (int) 0;
     }
 
     private static double computeDoubleValue(Object v) {
-        return v instanceof Double d ? d : 0;
+        return v instanceof Double ? (double) v : 0;
     }
 
     public static Object computePlusValue(Number l, Number r) {

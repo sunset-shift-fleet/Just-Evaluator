@@ -231,12 +231,12 @@ public class JSONStringer {
             throw new JSONException("Nesting problem");
         }
 
-        if (value instanceof JSONArray array) {
-            array.writeTo(this);
+        if (value instanceof JSONArray) {
+            ((JSONArray) value).writeTo(this);
             return this;
 
-        } else if (value instanceof JSONObject object) {
-            object.writeTo(this);
+        } else if (value instanceof JSONObject) {
+            ((JSONObject) value).writeTo(this);
             return this;
         }
 
@@ -247,8 +247,8 @@ public class JSONStringer {
                 || value == JSONObject.NULL) {
             out.append(value);
 
-        } else if (value instanceof Number number) {
-            out.append(JSONObject.numberToString(number));
+        } else if (value instanceof Number) {
+            out.append(JSONObject.numberToString((Number) value));
 
         } else {
             string(value.toString());

@@ -90,8 +90,8 @@ public class JSONArray {
          * parse to temporary JSONArray and then steal the data from that.
          */
         Object object = readFrom.nextValue();
-        if (object instanceof JSONArray array) {
-            values = array.values;
+        if (object instanceof JSONArray) {
+            values = ((JSONArray) object).values;
         } else {
             throw JSON.typeMismatch(object, "JSONArray");
         }
@@ -190,8 +190,8 @@ public class JSONArray {
      * Same as {@link #put}, with added validity checks.
      */
     void checkedPut(Object value) throws JSONException {
-        if (value instanceof Number number) {
-            JSON.checkDouble(number.doubleValue());
+        if (value instanceof Number) {
+            JSON.checkDouble(((Number) value).doubleValue());
         }
 
         put(value);
@@ -255,9 +255,9 @@ public class JSONArray {
      * @return this array.
      */
     public JSONArray put(int index, Object value) throws JSONException {
-        if (value instanceof Number number) {
+        if (value instanceof Number) {
             // deviate from the original by checking all Numbers, not just floats & doubles
-            JSON.checkDouble(number.doubleValue());
+            JSON.checkDouble(((Number) value).doubleValue());
         }
         while (values.size() <= index) {
             values.add(null);
@@ -494,8 +494,8 @@ public class JSONArray {
      */
     public JSONArray getJSONArray(int index) throws JSONException {
         Object object = get(index);
-        if (object instanceof JSONArray array) {
-            return array;
+        if (object instanceof JSONArray) {
+            return (JSONArray) object;
         } else {
             throw JSON.typeMismatch(index, object, "JSONArray");
         }
@@ -507,7 +507,7 @@ public class JSONArray {
      */
     public JSONArray optJSONArray(int index) {
         Object object = opt(index);
-        return object instanceof JSONArray jsona ? jsona : null;
+        return object instanceof JSONArray ? (JSONArray) object : null;
     }
 
     /**
@@ -519,8 +519,8 @@ public class JSONArray {
      */
     public JSONObject getJSONObject(int index) throws JSONException {
         Object object = get(index);
-        if (object instanceof JSONObject nObject) {
-            return nObject;
+        if (object instanceof JSONObject) {
+            return (JSONObject) object;
         } else {
             throw JSON.typeMismatch(index, object, "JSONObject");
         }
@@ -532,7 +532,7 @@ public class JSONArray {
      */
     public JSONObject optJSONObject(int index) {
         Object object = opt(index);
-        return object instanceof JSONObject jsono ? jsono : null;
+        return object instanceof JSONObject ? (JSONObject) object : null;
     }
 
     /**
@@ -618,7 +618,7 @@ public class JSONArray {
 
     @Override
     public boolean equals(Object o) {
-        return o instanceof JSONArray jsona && jsona.values.equals(values);
+        return o instanceof JSONArray && ((JSONArray) o).values.equals(values);
     }
 
     @Override

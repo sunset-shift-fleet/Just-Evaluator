@@ -62,7 +62,7 @@ public class DotExpr extends OperatorExpr implements AstPostfixExpr {
     @Override
     public Object eval(JustContext env, Object value) {
         // multi obj
-        Class<?> cls = value instanceof Class<?> c ? c : value.getClass();
+        Class<?> cls = value instanceof Class<?> ? (Class<?>) value : value.getClass();
 
         // get field => field value
         Field field = ReflectUtils.getField(cls, name());
@@ -84,7 +84,7 @@ public class DotExpr extends OperatorExpr implements AstPostfixExpr {
 
     @Override
     public Object compile(JustContext env, Object value, StringBuilder builder) {
-        Class<?> cls = value instanceof Class<?> c ? c : value.getClass();
+        Class<?> cls = value instanceof Class<?> ? (Class<?>) value : value.getClass();
         // get field => field value
         Field field = ReflectUtils.getField(cls, name());
 
