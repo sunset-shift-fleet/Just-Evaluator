@@ -89,7 +89,10 @@ public final class MemoryCounter {
                                 fields[i].getType());
                     } else {
                         result += sizes.getPointerSize();
-                        fields[i].setAccessible(true);
+                        if (!fields[i].trySetAccessible()) {
+                            // JDK internals are strongly encapsulated; count the pointer only
+                            continue;
+                        }
                         try {
                             Object toBeDone = fields[i].get(obj);
                             if (toBeDone != null) {
