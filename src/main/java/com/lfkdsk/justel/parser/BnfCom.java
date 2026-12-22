@@ -806,8 +806,8 @@ public class BnfCom {
 
     public BnfCom insertChoice(BnfCom parser) {
         Element e = elements.get(0);
-        if (e instanceof OrTree) {
-            ((OrTree) e).insert(parser);
+        if (e instanceof OrTree tree) {
+            tree.insert(parser);
         } else {
             BnfCom otherWise = new BnfCom(this);
             reset(null);

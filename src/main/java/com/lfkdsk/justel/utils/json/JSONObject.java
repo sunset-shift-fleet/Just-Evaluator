@@ -152,8 +152,8 @@ public class JSONObject {
          * parse to temporary JSONObject and then steal the data from that.
          */
         Object object = readFrom.nextValue();
-        if (object instanceof JSONObject) {
-            this.nameValuePairs = ((JSONObject) object).nameValuePairs;
+        if (object instanceof JSONObject nObject) {
+            this.nameValuePairs = nObject.nameValuePairs;
         } else {
             throw JSON.typeMismatch(object, "JSONObject");
         }
@@ -255,9 +255,9 @@ public class JSONObject {
             nameValuePairs.remove(name);
             return this;
         }
-        if (value instanceof Number) {
+        if (value instanceof Number number) {
             // deviate from the original by checking all Numbers, not just floats & doubles
-            JSON.checkDouble(((Number) value).doubleValue());
+            JSON.checkDouble(number.doubleValue());
         }
         nameValuePairs.put(checkName(name), value);
         return this;
@@ -300,8 +300,7 @@ public class JSONObject {
             return put(name, value);
         }
 
-        if (current instanceof JSONArray) {
-            JSONArray array = (JSONArray) current;
+        if (current instanceof JSONArray array) {
             array.checkedPut(value);
         } else {
             JSONArray array = new JSONArray();
@@ -326,8 +325,8 @@ public class JSONObject {
         Object current = nameValuePairs.get(checkName(name));
 
         final JSONArray array;
-        if (current instanceof JSONArray) {
-            array = (JSONArray) current;
+        if (current instanceof JSONArray nArray) {
+            array = nArray;
         } else if (current == null) {
             JSONArray newArray = new JSONArray();
             nameValuePairs.put(name, newArray);
@@ -579,8 +578,8 @@ public class JSONObject {
      */
     public JSONArray getJSONArray(String name) throws JSONException {
         Object object = get(name);
-        if (object instanceof JSONArray) {
-            return (JSONArray) object;
+        if (object instanceof JSONArray array) {
+            return array;
         } else {
             throw JSON.typeMismatch(name, object, "JSONArray");
         }
@@ -592,7 +591,7 @@ public class JSONObject {
      */
     public JSONArray optJSONArray(String name) {
         Object object = opt(name);
-        return object instanceof JSONArray ? (JSONArray) object : null;
+        return object instanceof JSONArray jsona ? jsona : null;
     }
 
     /**
@@ -604,8 +603,8 @@ public class JSONObject {
      */
     public JSONObject getJSONObject(String name) throws JSONException {
         Object object = get(name);
-        if (object instanceof JSONObject) {
-            return (JSONObject) object;
+        if (object instanceof JSONObject nObject) {
+            return nObject;
         } else {
             throw JSON.typeMismatch(name, object, "JSONObject");
         }
@@ -617,7 +616,7 @@ public class JSONObject {
      */
     public JSONObject optJSONObject(String name) {
         Object object = opt(name);
-        return object instanceof JSONObject ? (JSONObject) object : null;
+        return object instanceof JSONObject jsono ? jsono : null;
     }
 
     /**
@@ -792,13 +791,13 @@ public class JSONObject {
             return o;
         }
         try {
-            if (o instanceof Collection) {
-                return new JSONArray((Collection) o);
+            if (o instanceof Collection collection) {
+                return new JSONArray(collection);
             } else if (o.getClass().isArray()) {
                 return new JSONArray(o);
             }
-            if (o instanceof Map) {
-                return new JSONObject((Map) o);
+            if (o instanceof Map map) {
+                return new JSONObject(map);
             }
             if (o instanceof Boolean ||
                     o instanceof Byte ||
