@@ -20,14 +20,14 @@
     <junit.vintage.version>${junit.version}.1</junit.vintage.version>  
     <junit.platform.version>1.0.1</junit.platform.version>  
     <skipTests>false</skipTests> 
-    <lombok.version>1.18.48</lombok.version>
+    <lombok.version>1.18.22</lombok.version>
   </properties>  
   <build> 
     <plugins> 
       <plugin> 
         <groupId>org.apache.maven.plugins</groupId>  
         <artifactId>maven-compiler-plugin</artifactId>  
-        <version>3.16.0</version>  
+        <version>3.8.1</version>  
         <configuration> 
           <encoding>${project.build.sourceEncoding}</encoding>
           <release>${java.version}</release>
@@ -56,27 +56,6 @@
           </descriptorRefs> 
         </configuration> 
       </plugin>  
-      <plugin>
-        <!-- Coverage report for the SonarQube new-code gate; 0.8.7+ reads class version 61 -->
-        <groupId>org.jacoco</groupId>
-        <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.7</version>
-        <executions>
-          <execution>
-            <id>prepare-agent</id>
-            <goals>
-              <goal>prepare-agent</goal>
-            </goals>
-          </execution>
-          <execution>
-            <id>report</id>
-            <phase>test</phase>
-            <goals>
-              <goal>report</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
       <plugin> 
         <artifactId>maven-surefire-plugin</artifactId>  
         <version>2.20</version>  
@@ -173,14 +152,5 @@
       <version>${lombok.version}</version> 
     </dependency> 
   </dependencies>  
-  <contributors>
-    <contributor>
-      <properties>
-        <provider>lfk_dsk@hotmail.com</provider>
-        <codeName>null</codeName>
-        <codeUrl>git@github.com:lfkdsk/Just-EL.git commit:9afb321</codeUrl>
-        <description>contributors added by SCM Plugin, please don't modify it!</description>
-      </properties>
-    </contributor>
-  </contributors>
+  <contributors><contributor><properties><provider>lfk_dsk@hotmail.com</provider><codeName>null</codeName><codeUrl>git@github.com:lfkdsk/Just-EL.git commit:9afb321</codeUrl><description>contributors added by SCM Plugin, please don't modify it!</description></properties></contributor></contributors>
 </project>
