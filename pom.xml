@@ -15,6 +15,7 @@
   <properties> 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>  
     <java.version>17</java.version>  
+    <lombok.version>1.18.40</lombok.version>
     <junit.version>4.12</junit.version>  
     <junit.jupiter.version>5.0.1</junit.jupiter.version>  
     <junit.vintage.version>${junit.version}.1</junit.vintage.version>  
@@ -34,7 +35,7 @@
             <path>
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
-              <version>1.18.40</version>
+              <version>${lombok.version}</version>
             </path>
           </annotationProcessorPaths> 
         </configuration> 
@@ -55,6 +56,27 @@
           </descriptorRefs> 
         </configuration> 
       </plugin>  
+      <plugin>
+        <!-- coverage report (target/site/jacoco/jacoco.xml) for the SonarQube new-code gate -->
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.7</version>
+        <executions>
+          <execution>
+            <id>prepare-agent</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       <plugin> 
         <artifactId>maven-surefire-plugin</artifactId>  
         <version>2.20</version>  
@@ -148,7 +170,7 @@
     <dependency> 
       <groupId>org.projectlombok</groupId>  
       <artifactId>lombok</artifactId>  
-      <version>1.18.48</version> 
+      <version>${lombok.version}</version> 
     </dependency> 
   </dependencies>  
   <contributors>
