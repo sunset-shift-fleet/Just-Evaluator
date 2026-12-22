@@ -660,7 +660,8 @@ public final class ArrayMap<K, V> implements Map<K, V> {
         if (this == object) {
             return true;
         }
-        if (object instanceof Map<?, ?> map) {
+        if (object instanceof Map) {
+            Map<?, ?> map = (Map<?, ?>) object;
             if (size() != map.size()) {
                 return false;
             }

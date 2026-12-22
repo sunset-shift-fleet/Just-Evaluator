@@ -28,8 +28,8 @@ public class NumberLiteral extends Literal {
     public NumberLiteral(Token token) {
         super(token);
 
-        if (token instanceof NumberToken numberToken) {
-            this.number = numberToken.getNumberValue();
+        if (token instanceof NumberToken) {
+            this.number = ((NumberToken) token).getNumberValue();
         } else {
             throw new ParseException("UnSupport number name where token " +
                     "type is not NumberToken");
