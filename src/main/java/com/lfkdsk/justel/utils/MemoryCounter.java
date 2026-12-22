@@ -89,7 +89,9 @@ public final class MemoryCounter {
                                 fields[i].getType());
                     } else {
                         result += sizes.getPointerSize();
-                        // JDK internals are strongly encapsulated on 17: do not traverse them
+                        // JDK 17 strong encapsulation: fields of JDK internals
+                        // (e.g. java.util.HashMap.table) cannot be opened; count
+                        // only the reference for those.
                         if (!fields[i].trySetAccessible()) {
                             continue;
                         }
